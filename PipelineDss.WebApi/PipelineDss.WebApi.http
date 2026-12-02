@@ -1,0 +1,9 @@
+@baseUrl = https://localhost:7142
+@token = PASTE_TOKEN_HERE
+
+### Получить гостевой токен
+POST {{baseUrl}}/api/auth/demo-token?role=guest
+
+### Защищённый отчёт
+GET {{baseUrl}}/api/reports/quality?inspectionId=1
+Authorization: Bearer {{token}}

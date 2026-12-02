@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+.vs/
+**/pipeline-study.db
+**/pipeline-study.db-wal
+**/pipeline-study.db-shm
