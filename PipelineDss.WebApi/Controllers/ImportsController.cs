@@ -15,7 +15,7 @@ public class ImportsController(PipelineDbContext db) : ControllerBase
     [RequestSizeLimit(50_000_000)]
     public async Task<IActionResult> Import(int inspectionId, IFormFile file, [FromQuery] int? sectionId = null)
     {
-        var inspection = await db.Inspections.FindAsync(inspectionId);
+        var inspection = await db.Inspections.AsNoTracking().FirstOrDefaultAsync(i => i.Id == inspectionId);
         if (inspection == null) return NotFound("Обследование не найдено.");
         if (file.Length == 0 || !Path.GetExtension(file.FileName).Equals(".xlsx", StringComparison.OrdinalIgnoreCase)) return BadRequest("Нужен непустой xlsx.");
         if (await db.ThicknessMeasurements.AnyAsync(m => m.InspectionId == inspectionId)) return Conflict("Импорт разрешён только в пустое обследование.");
@@ -50,7 +50,6 @@ public class ImportsController(PipelineDbContext db) : ControllerBase
             return BadRequest("Не удалось прочитать Excel. Проверьте формат книги и матрицы.");
         }
         // Все проверки завершены до записи; SaveChanges сохраняет пакет атомарно.
-        inspection.SourceFileName = Path.GetFileName(file.FileName);
         db.ThicknessMeasurements.AddRange(points);
         try { await db.SaveChangesAsync(); }
         catch (DbUpdateException) { return Conflict("Конфликт данных при импорте; пакет не сохранён."); }

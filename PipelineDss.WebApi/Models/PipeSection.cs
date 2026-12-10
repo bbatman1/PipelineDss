@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace PipelineDss.WebApi.Models;
 
@@ -10,9 +11,11 @@ public class PipeSection : IValidatableObject
     [MaxLength(50)]
     public string Code { get; set; } = string.Empty;
 
+    [JsonRequired]
     [Range(0, double.MaxValue)]
     public double StartDistanceM { get; set; }
 
+    [JsonRequired]
     [Range(0, double.MaxValue)]
     public double EndDistanceM { get; set; }
 

@@ -19,19 +19,30 @@ public class PipelineDbContext : DbContext
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.Entity<PipeSection>()
+            .HasKey(s => s.Id);
+
+        modelBuilder.Entity<Inspection>()
+            .HasKey(i => i.Id);
+
+        modelBuilder.Entity<ThicknessMeasurement>()
+            .HasKey(m => m.Id);
+
+        modelBuilder.Entity<PipeSection>()
             .HasIndex(s => s.Code)
             .IsUnique();
 
         modelBuilder.Entity<ThicknessMeasurement>()
             .HasOne<Inspection>()
-            .WithMany()
+            .WithMany(i => i.Measurements)
             .HasForeignKey(m => m.InspectionId)
+            .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<ThicknessMeasurement>()
             .HasOne<PipeSection>()
             .WithMany()
             .HasForeignKey(m => m.PipeSectionId)
+            .IsRequired(false)
             .OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<ThicknessMeasurement>()

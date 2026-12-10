@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace PipelineDss.WebApi.Models;
 
@@ -12,10 +14,23 @@ public class Inspection
 
     public DateOnly? InspectionDate { get; set; }
 
-    [MaxLength(255)]
-    public string? SourceFileName { get; set; }
-
     public bool IsSynthetic { get; set; }
+
+    [JsonIgnore]
+    public List<ThicknessMeasurement> Measurements { get; set; }
+        = new List<ThicknessMeasurement>();
+
+    [NotMapped]
+    [JsonIgnore]
+    public double? MinimumThickness => GetMinimumThickness(Measurements);
+
+    [NotMapped]
+    [JsonIgnore]
+    public double? AverageThickness => GetAverageThickness(Measurements);
+
+    [NotMapped]
+    [JsonIgnore]
+    public double? NoEchoPercentage => GetNoEchoPercentage(Measurements);
 
     public double? GetMinimumThickness(IEnumerable<ThicknessMeasurement> measurements)
     {

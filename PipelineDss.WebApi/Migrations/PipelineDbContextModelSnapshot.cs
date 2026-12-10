@@ -34,10 +34,6 @@ namespace PipelineDss.WebApi.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("SourceFileName")
-                        .HasMaxLength(255)
-                        .HasColumnType("TEXT");
-
                     b.HasKey("Id");
 
                     b.ToTable("Inspections");
@@ -126,7 +122,7 @@ namespace PipelineDss.WebApi.Migrations
             modelBuilder.Entity("PipelineDss.WebApi.Models.ThicknessMeasurement", b =>
                 {
                     b.HasOne("PipelineDss.WebApi.Models.Inspection", null)
-                        .WithMany()
+                        .WithMany("Measurements")
                         .HasForeignKey("InspectionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -135,6 +131,11 @@ namespace PipelineDss.WebApi.Migrations
                         .WithMany()
                         .HasForeignKey("PipeSectionId")
                         .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("PipelineDss.WebApi.Models.Inspection", b =>
+                {
+                    b.Navigation("Measurements");
                 });
 #pragma warning restore 612, 618
         }
